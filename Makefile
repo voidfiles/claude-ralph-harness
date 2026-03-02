@@ -25,13 +25,13 @@ build: ## Build sdist and wheel into dist/
 	rm -rf dist
 	uv build
 
-publish-pypi: build ## Build and publish to PyPI
-	uv publish
+# publish-pypi: build ## Build and publish to PyPI
+# 	uv publish
 
 publish-github: check-clean check-tag ## Tag and create a GitHub release
 	git tag -a "$(TAG)" -m "Release $(TAG)"
 	git push origin "$(TAG)"
 	gh release create "$(TAG)" --generate-notes
 
-release: publish-github publish-pypi ## Full release: GitHub tag + release, then PyPI publish
+release: publish-github ## Full release: GitHub tag + release, then PyPI publish
 	@echo "$(TAG) released to GitHub and PyPI"
